@@ -23,4 +23,6 @@ class RidgeRegression(LinearRegression):
         self.alpha = alpha
 
     def fit(self, input, output):
-        pass
+        xTx = np.dot(input.T, input)
+        I = np.eye(len(xTx))
+        self.theta = np.dot(np.dot(np.linalg.inv(xTx + self.alpha*I)))
